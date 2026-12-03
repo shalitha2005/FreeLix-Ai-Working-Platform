@@ -8,7 +8,7 @@ if (isset($_SESSION['user_id'])) {
     exit();
 }
 
-// Get the 6 latest projects that are currently open
+// Database එකෙන් දැනට 'Open' තියෙන අලුත්ම Projects 6ක් ගන්නවා
 $sql = "SELECT TOP 6 p.ProjectID, p.Title, p.Description, p.Budget, p.PostedDate, u.FullName AS ClientName 
         FROM Projects p 
         JOIN Users u ON p.ClientID = u.UserID 
@@ -24,176 +24,40 @@ $stmt = sqlsrv_query($conn, $sql);
     <title>Welcome to Freelix</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <style>
-        /* Basic page layout */
-        body {
-            display: block;
-            min-height: 100vh;
-            background: #f2f2f2;
-            font-family: Arial, sans-serif;
-        }
+        body { display: block; height: auto; background: #f0f2f5; font-family: 'Poppins', sans-serif; }
+        
+        /* Navbar */
+        .navbar { background: #fff; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .navbar img { height: 45px; }
+        .navbar .links a { margin-left: 25px; text-decoration: none; color: #1e293b; font-weight: 600; transition: 0.3s; }
+        .navbar .links a:hover { color: #2563eb; }
+        .navbar .links .btn-login { background: #2563eb; color: white; padding: 10px 20px; border-radius: 8px; }
+        
+        /* Hero Section */
+        .hero { text-align: center; padding: 100px 20px; background: linear-gradient(135deg, #1e293b 0%, #2563eb 100%); color: white; }
+        .hero h1 { font-size: 48px; margin-bottom: 20px; font-weight: 700; }
+        .hero p { font-size: 20px; margin-bottom: 40px; opacity: 0.9; }
+        .hero .btn { padding: 15px 35px; font-size: 18px; text-decoration: none; border-radius: 8px; margin: 0 10px; font-weight: 600; transition: 0.3s; }
+        .btn-light { background: white; color: #2563eb; }
+        .btn-light:hover { background: #f1f5f9; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .btn-outline { border: 2px solid white; color: white; }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
 
-        /* Navigation bar */
-        .navbar {
-            background: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .navbar img {
-            height: 40px;
-        }
-
-        .navbar .links a {
-            margin-left: 15px;
-            text-decoration: none;
-            color: #333;
-        }
-
-        .navbar .links a:hover {
-            color: #3498db;
-        }
-
-        .navbar .links .btn-login {
-            background: #3498db;
-            color: white;
-            padding: 8px 14px;
-            border-radius: 4px;
-        }
-
-        /* Welcome section */
-        .hero {
-            text-align: center;
-            padding: 60px 20px;
-            background: #2c3e50;
-            color: white;
-        }
-
-        .hero h1 {
-            font-size: 36px;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            font-size: 17px;
-            margin-bottom: 25px;
-        }
-
-        .hero .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            margin: 5px;
-            text-decoration: none;
-            border-radius: 4px;
-        }
-
-        .btn-light {
-            background: white;
-            color: #2c3e50;
-        }
-
-        .btn-outline {
-            border: 1px solid white;
-            color: white;
-        }
-
-        /* Project list */
-        .projects-section {
-            padding: 40px 30px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 28px;
-            color: #333;
-            margin-bottom: 30px;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .project-card {
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card h3 {
-            color: #333;
-            font-size: 19px;
-            margin-bottom: 10px;
-        }
-
-        .project-card .client {
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        .project-card .desc {
-            color: #444;
-            font-size: 14px;
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-
-        .project-card .footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid #ddd;
-            padding-top: 15px;
-        }
-
-        .project-card .budget {
-            color: #218838;
-            font-weight: bold;
-        }
-
-        .project-card .btn-view {
-            background: #e9ecef;
-            color: #333;
-            text-decoration: none;
-            padding: 7px 12px;
-            border-radius: 4px;
-            font-size: 14px;
-        }
-
-        .project-card .btn-view:hover {
-            background: #3498db;
-            color: white;
-        }
-
-        /* Small screen layout */
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 12px 15px;
-                flex-wrap: wrap;
-                gap: 10px;
-            }
-
-            .navbar .links a {
-                margin-left: 8px;
-            }
-
-            .hero h1 {
-                font-size: 28px;
-            }
-
-            .projects-section {
-                padding: 25px 15px;
-            }
-        }
+        /* Projects Section */
+        .projects-section { padding: 80px 50px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 32px; color: #1e293b; margin-bottom: 50px; }
+        
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; }
+        
+        .project-card { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: all 0.3s ease; display: flex; flex-direction: column; }
+        .project-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: #cbd5e1; }
+        .project-card h3 { color: #1e293b; font-size: 20px; margin-bottom: 10px; }
+        .project-card .client { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+        .project-card .desc { color: #475569; font-size: 15px; margin-bottom: 25px; flex-grow: 1; }
+        .project-card .footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 20px; }
+        .project-card .budget { color: #059669; font-weight: 700; font-size: 18px; }
+        .project-card .btn-view { background: #f1f5f9; color: #2563eb; text-decoration: none; padding: 8px 15px; border-radius: 6px; font-size: 14px; font-weight: 600; transition: 0.3s;}
+        .project-card .btn-view:hover { background: #2563eb; color: white; }
     </style>
 </head>
 <body>
