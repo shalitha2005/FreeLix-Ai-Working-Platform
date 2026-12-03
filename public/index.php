@@ -8,7 +8,7 @@ if (isset($_SESSION['user_id'])) {
     exit();
 }
 
-// Database එකෙන් දැනට 'Open' තියෙන අලුත්ම Projects 6ක් ගන්නවා
+// Get Database data
 $sql = "SELECT TOP 6 p.ProjectID, p.Title, p.Description, p.Budget, p.PostedDate, u.FullName AS ClientName 
         FROM Projects p 
         JOIN Users u ON p.ClientID = u.UserID 
@@ -26,14 +26,14 @@ $stmt = sqlsrv_query($conn, $sql);
     <style>
         body { display: block; height: auto; background: #f0f2f5; font-family: 'Poppins', sans-serif; }
         
-        /* Navbar */
+        
         .navbar { background: #fff; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
         .navbar img { height: 45px; }
         .navbar .links a { margin-left: 25px; text-decoration: none; color: #1e293b; font-weight: 600; transition: 0.3s; }
         .navbar .links a:hover { color: #2563eb; }
         .navbar .links .btn-login { background: #2563eb; color: white; padding: 10px 20px; border-radius: 8px; }
         
-        /* Hero Section */
+        /* hero section part */
         .hero { text-align: center; padding: 100px 20px; background: linear-gradient(135deg, #1e293b 0%, #2563eb 100%); color: white; }
         .hero h1 { font-size: 48px; margin-bottom: 20px; font-weight: 700; }
         .hero p { font-size: 20px; margin-bottom: 40px; opacity: 0.9; }
@@ -43,7 +43,7 @@ $stmt = sqlsrv_query($conn, $sql);
         .btn-outline { border: 2px solid white; color: white; }
         .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
 
-        /* Projects Section */
+        /* solution for our project */
         .projects-section { padding: 80px 50px; max-width: 1200px; margin: 0 auto; }
         .section-title { text-align: center; font-size: 32px; color: #1e293b; margin-bottom: 50px; }
         
@@ -78,7 +78,7 @@ $stmt = sqlsrv_query($conn, $sql);
         <a href="#projects" class="btn btn-outline">Browse Projects</a>
     </div>
 
-    <!-- New Projects Section -->
+    
     <div class="projects-section" id="projects">
         <h2 class="section-title">Recent Open Projects</h2>
         
