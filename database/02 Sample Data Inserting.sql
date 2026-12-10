@@ -1,7 +1,7 @@
 USE FreelixDB;
 GO
 
--- 1. Insert Users (Admin, Manager, Clients, Freelancers) - Total 20 Records
+-- insert 20 users
 INSERT INTO Users (FullName, Email, PasswordHash, UserRole, ContactNo) VALUES
 ('System Admin', 'admin@freelix.com', 'password123', 'Admin', '0711111111'),
 ('Main Manager', 'manager@freelix.com', 'password123', 'Manager', '0711111112'),
@@ -25,7 +25,7 @@ INSERT INTO Users (FullName, Email, PasswordHash, UserRole, ContactNo) VALUES
 ('Janith Alwis', 'janith.cv@gmail.com', 'password123', 'Freelancer', '0763333340');
 GO
 
--- 2. Insert AI Skills (10 Records)
+--ai skill
 INSERT INTO AISkills (SkillName, Description) VALUES
 ('Machine Learning', 'Supervised and Unsupervised learning models'),
 ('Deep Learning', 'Neural networks, CNNs, RNNs'),
@@ -39,7 +39,7 @@ INSERT INTO AISkills (SkillName, Description) VALUES
 ('Speech Recognition', 'Audio processing and transcription');
 GO
 
--- 3. Insert Freelancer Profiles (10 Freelancers - matching UserID 11 to 20)
+--freelancer profile
 INSERT INTO FreelancerProfiles (UserID, Bio, HourlyRate) VALUES
 (11, 'Expert in Machine Learning with 5 years experience.', 3500.00),
 (12, 'NLP specialist focusing on chatbots and LLMs.', 4000.00),
@@ -53,14 +53,14 @@ INSERT INTO FreelancerProfiles (UserID, Bio, HourlyRate) VALUES
 (20, 'Computer Vision expert for autonomous vehicles.', 5500.00);
 GO
 
--- 4. Insert Freelancer Skills (Mapping Freelancers to Skills - 20 Records)
+-- freelancer skills
 INSERT INTO FreelancerSkills (ProfileID, SkillID) VALUES
 (1, 1), (1, 2), (2, 3), (2, 5), (3, 4), (4, 5), (5, 6), (6, 2), 
 (7, 1), (7, 3), (8, 1), (9, 3), (10, 4), (10, 9), (1, 6), (2, 1), 
 (4, 8), (7, 9), (8, 6), (9, 5);
 GO
 
--- 5. Insert AI Services (10 Services offered by Freelancers)
+--ai services inserting
 INSERT INTO AIServices (ProfileID, ServiceTitle, Description, BasePrice) VALUES
 (1, 'Custom ML Model Training', 'Train a model on your specific dataset.', 150000.00),
 (2, 'AI Chatbot Development', 'Build a customer service chatbot.', 80000.00),
@@ -74,7 +74,7 @@ INSERT INTO AIServices (ProfileID, ServiceTitle, Description, BasePrice) VALUES
 (10, 'Object Detection System', 'Count vehicles in CCTV footage.', 180000.00);
 GO
 
--- 6. Insert Projects (10 Projects posted by Clients)
+-- inserting client project
 INSERT INTO Projects (ClientID, Title, Description, Budget, Status) VALUES
 (3, 'E-commerce Product Recommender', 'Build an ML model to recommend products.', 200000.00, 'Open'),
 (4, 'Customer Support Chatbot', 'NLP based chatbot for website.', 100000.00, 'In Progress'),
@@ -88,12 +88,12 @@ INSERT INTO Projects (ClientID, Title, Description, Budget, Status) VALUES
 (4, 'Speech-to-Text Engine', 'Transcribe customer calls.', 120000.00, 'Open');
 GO
 
--- 7. Insert Project Requirements (10 Records)
+-- insert project requirnment
 INSERT INTO ProjectRequirements (ProjectID, SkillID) VALUES
 (1, 1), (2, 3), (3, 4), (4, 6), (5, 5), (6, 3), (7, 2), (8, 1), (9, 1), (10, 10);
 GO
 
--- 8. Insert Proposals (10 Proposals submitted by Freelancers)
+--insert purposal
 INSERT INTO Proposals (ProjectID, FreelancerID, CoverLetter, BidAmount, Status) VALUES
 (1, 11, 'I have built 10+ recommender systems.', 190000.00, 'Accepted'),
 (2, 12, 'I can build this NLP bot in 2 weeks.', 95000.00, 'Accepted'),
@@ -107,7 +107,7 @@ INSERT INTO Proposals (ProjectID, FreelancerID, CoverLetter, BidAmount, Status) 
 (10, 12, 'Speech recognition is my secondary skill.', 110000.00, 'Pending');
 GO
 
--- 9. Insert Project Assignments (Based on Accepted Proposals - 5 Records)
+--insert project
 INSERT INTO ProjectAssignments (ProjectID, FreelancerID) VALUES
 (1, 11), 
 (2, 12), 
@@ -116,7 +116,7 @@ INSERT INTO ProjectAssignments (ProjectID, FreelancerID) VALUES
 (7, 18); 
 GO
 
--- 10. Insert Payments (10 Records) -- 0.00 අයින් කළා
+-- payment records
 INSERT INTO Payments (AssignmentID, Amount, PaymentStatus) VALUES
 (1, 50000.00, 'Completed'), (1, 140000.00, 'Completed'), 
 (2, 95000.00, 'Completed'), 
@@ -125,7 +125,7 @@ INSERT INTO Payments (AssignmentID, Amount, PaymentStatus) VALUES
 (5, 100000.00, 'Completed'), (5, 100000.00, 'Pending'), (5, 140000.00, 'Pending');
 GO
 
--- 11. Insert Reviews (10 Records)
+-- reviews
 INSERT INTO Reviews (AssignmentID, ReviewerID, RevieweeID, Rating, Comment) VALUES
 (1, 3, 11, 5, 'Excellent work! Very professional.'),
 (1, 11, 3, 4, 'Clear requirements, good client.'),
@@ -137,4 +137,17 @@ INSERT INTO Reviews (AssignmentID, ReviewerID, RevieweeID, Rating, Comment) VALU
 (2, 12, 4, 5, 'Great communication.'),
 (1, 11, 3, 5, 'Would love to work again.'),
 (5, 18, 8, 4, 'Understood the requirements well.');
+GO
+
+INSERT INTO ProjectAssignments (ProjectID, FreelancerID) VALUES
+(4, 15), 
+(6, 19), 
+(8, 11), 
+(9, 17), 
+(10, 12);
+GO
+
+INSERT INTO Payments (AssignmentID, Amount, PaymentStatus) VALUES
+(6, 35000.00, 'Completed'), 
+(7, 40000.00, 'Completed');
 GO
